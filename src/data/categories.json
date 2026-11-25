@@ -3,6 +3,10 @@
     "label": "Short",
     "color": "#78A7B5"
   },
+  "3d": {
+    "label": "3D Motion",
+    "color": "#A8BE5E"
+  },
   "ai": {
     "label": "AI Video",
     "color": "#9C8FCC"

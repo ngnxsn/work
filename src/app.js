@@ -781,8 +781,8 @@ function measureViewport(){
 // Under "Tất cả" each bin shows one column of its newest clips, with a tall thin "+N" strip
 // beside it; a bin opens in full when the strip is pressed, or when its filter is picked.
 const expandedBins = new Set();
-const clipKey = c => { // newest first: year and month from date ("T10/26"), day from the id ("13.10-…")
-  const m = (c.data.date || '').match(/T(\d+)\/(\d+)/), day = +(c.data.id.match(/^(\d{1,2})\./) || [])[1] || 0;
+const clipKey = c => { // newest first: year and month from date ("T10/26"), day from the id ("13.10-…"); no day in the id leads its month
+  const m = (c.data.date || '').match(/T(\d+)\/(\d+)/), day = +(c.data.id.match(/^(\d{1,2})\./) || [])[1] || 32;
   return m ? +m[2] * 10000 + +m[1] * 100 + day : -1;
 };
 function binCards(cat){

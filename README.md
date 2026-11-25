@@ -17,7 +17,7 @@ Toàn bộ nội dung nằm trong `src/data/`, không cần đụng vào code 3D
 
 | File | Nội dung |
 |---|---|
-| `videos.json` | 49 video Cloudinary: `id` là public id, `cat` là một khóa trong `categories.json` |
+| `videos.json` | Video Cloudinary: `id` là public id, `cat` là một khóa trong `categories.json` |
 | `categories.json` | Nhãn và màu của từng loại video (bộ lọc, viền sáng, timeline) |
 | `designs.json` | Bản in trên bàn soi: `img`, `url` Behance; `fx`/`fy` là vị trí theo tỉ lệ bàn (-0.5…0.5), `rot` là góc nghiêng (radian) |
 | `notes.json` | Giấy note trên bàn soi; note có `url` thì bấm vào sẽ mở link |
