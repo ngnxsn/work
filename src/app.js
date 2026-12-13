@@ -281,7 +281,7 @@ function drawMat(TW, TH){
 }
 
 /* ============= CAREER SEQUENCE ============= */
-// A tilted NLE sequence: ruler + three lanes. One linear time scale from 2022 on, so work clips
+// A tilted NLE sequence: ruler + one lane per career.json lane. One linear time scale from 2022 on, so work clips
 // keep their real proportions; the school years before 2022 are squeezed (GAP_SCALE) so the
 // university clip comes out about as long as one year of work.
 const career = new THREE.Group();
@@ -293,9 +293,10 @@ careerMesh.renderOrder = 1;
 career.add(careerMesh);
 
 const monthIdx = ([y, m]) => (y - 2018) * 12 + (m - 1);
-const GAP_END = monthIdx([2022, 1]), GAP_SCALE = .115; // school years before 2022 shown at ~1/9 of the work-year scale
-const END_M = monthIdx(NOW) + 3;
 const FIRST_M = Math.min(...CAREER.map(d => monthIdx(d.from)));
+const GAP_END = monthIdx([2022, 1]), SQUEEZED = FIRST_M < GAP_END; // squeeze only when a clip starts before 2022
+const GAP_SCALE = SQUEEZED ? .115 : 1; // school years before 2022 shown at ~1/9 of the work-year scale
+const END_M = monthIdx(NOW) + 3;
 const START_M = FIRST_M - 2; // ruler starts just before the first clip
 const C = {k:20, padL:120, rulerH:44, laneH:110, SW:1, SH:1}; // k: px per month (after the gap)
 const scaled = m => (m < GAP_END ? m * GAP_SCALE : GAP_END * GAP_SCALE + (m - GAP_END)) * C.k; // px from month 0
@@ -319,15 +320,17 @@ function drawCareerBg(){
     // month ticks + year labels
     for (let m = START_M; m <= END_M; m++){
       const x = X(m), year = m % 12 === 0;
-      if (m < GAP_END && !year) continue; // no month ticks inside the squeezed years
+      if (SQUEEZED && m < GAP_END && !year) continue; // no month ticks inside the squeezed years
       g.fillStyle = year ? 'rgba(239,231,214,.5)' : 'rgba(239,231,214,.14)';
       g.fillRect(x, (C.rulerH - (year ? 18 : 8)) * k, k, (year ? 18 : 8) * k);
       if (year){ g.fillStyle = 'rgba(239,231,214,.06)'; g.fillRect(x, C.rulerH * k, k, h); }
     }
     // squeezed gap marker
-    const gx = X(GAP_END);
-    g.strokeStyle = 'rgba(239,231,214,.4)'; g.setLineDash([6 * k, 5 * k]); g.lineWidth = 1.5;
-    g.beginPath(); g.moveTo(gx, C.rulerH * k); g.lineTo(gx, h); g.stroke(); g.setLineDash([]);
+    if (SQUEEZED){
+      const gx = X(GAP_END);
+      g.strokeStyle = 'rgba(239,231,214,.4)'; g.setLineDash([6 * k, 5 * k]); g.lineWidth = 1.5;
+      g.beginPath(); g.moveTo(gx, C.rulerH * k); g.lineTo(gx, h); g.stroke(); g.setLineDash([]);
+    }
     // lanes
     LANES.forEach((l, i) => {
       const y = (C.rulerH + i * C.laneH) * k;
@@ -361,9 +364,9 @@ function buildCareerOverlay(){
   const X = m => monthX(m) + SW / 2; // element x from the sequence's left edge
   const parts = [];
   // the squeezed school years share one label; from 2022 on every year gets its own
-  parts.push(`<b class="cy dim" style="left:${X(START_M) + 6}px">2018–2021</b>`);
+  if (SQUEEZED) parts.push(`<b class="cy dim" style="left:${X(START_M) + 6}px">2018–2021</b>`);
   for (let m = GAP_END; m <= END_M; m += 12) parts.push(`<b class="cy" style="left:${X(m) + 6}px">${2018 + m / 12}</b>`);
-  parts.push(`<em class="cgap" style="left:${X(GAP_END) - 6}px">// nén</em>`);
+  if (SQUEEZED) parts.push(`<em class="cgap" style="left:${X(GAP_END) - 6}px">// nén</em>`);
   parts.push(`<em class="cnow" style="left:${X(monthIdx(NOW) + 1) + 8}px">NOW</em>`);
   LANES.forEach((l, i) => parts.push(`<span class="clane" style="top:${C.rulerH + i * C.laneH}px;height:${C.laneH}px">${l.label}</span>`));
   el.innerHTML = parts.join('');
