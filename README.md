@@ -21,6 +21,7 @@ Toàn bộ nội dung nằm trong `src/data/`, không cần đụng vào code 3D
 | `categories.json` | Nhãn và màu của từng loại video (bộ lọc, viền sáng, timeline) |
 | `designs.json` | Bản in trên bàn soi: `img`, `url` Behance; `fx`/`fy` là vị trí theo tỉ lệ bàn (-0.5…0.5), `rot` là góc nghiêng (radian) |
 | `notes.json` | Giấy note trên bàn soi; note có `url` thì bấm vào sẽ mở link |
+| `career-edu.json` | Làn EDU (học vấn) đang ẩn, lưu lại để hiện lại sau; trang không đọc file này. Cách khôi phục ghi trong trường `_note` |
 | `ai-graph.json` | `nodes`: các node pipeline AI (`fx`/`fy` như trên). `edges`: cặp `[từ, tới]` theo `key` |
 | `career.json` | `items`: các chặng, `from`/`to` là `[năm, tháng]`, `to: null` = đang chạy; `track` là `work`, `side` hoặc `edu`; `when` là nhãn hiển thị. `now: null` = lấy tháng hiện tại |
 

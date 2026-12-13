@@ -1,0 +1,41 @@
+{
+  "_note": "Làn EDU đã ẩn khỏi Career (12/2026). Trang không đọc file này. Muốn hiện lại: thêm \"lane\" vào cuối \"lanes\" và các phần tử \"items\" vào \"items\" trong career.json; thêm lại thẻ <span>A1 · Học vấn</span> trong #chead và dòng đại học trong phần Kinh nghiệm bản rút gọn ở index.html.",
+  "lane": {
+    "key": "edu",
+    "label": "A1 · EDU"
+  },
+  "items": [
+    {
+      "track": "edu",
+      "from": [
+        2018,
+        9
+      ],
+      "to": [
+        2022,
+        6
+      ],
+      "when": "2018 — 2022",
+      "title": "ĐH Công Nghiệp Việt — Hung",
+      "short": "ĐH CN Việt–Hung",
+      "tag": "Graphic Design",
+      "role": "Tốt nghiệp ngành Thiết Kế Đồ Họa",
+      "desc": "Nền tảng bài bản về color, composition, typography và tư duy thị giác.",
+      "color": "#EFE7D6"
+    },
+    {
+      "track": "edu",
+      "from": [
+        2022,
+        7
+      ],
+      "to": null,
+      "when": "Ongoing",
+      "title": "Visual Thinking — Thực chiến",
+      "tag": "On-the-job",
+      "role": "Tự rèn qua dự án thật",
+      "desc": "Tiếp tục được thực hành qua công việc thật: môi trường ads, social content, quay dựng và sản xuất cho marketing hằng ngày.",
+      "color": "#EFE7D6"
+    }
+  ]
+}
